@@ -1,45 +1,17 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from random import randint
+from typing import ClassVar
 
 
+@dataclass(frozen=True)
 class Color:
-    _MAX_COLOR: int = 16777216
+    _MAX_COLOR: ClassVar[int] = 16777216
 
-    def __init__(self, color1: int, color2: int, color3: int):
-        self._color1 = color1
-        self._color2 = color2
-        self._color3 = color3
-
-    @property
-    def color1(self) -> int:
-        """
-        Return the first color
-
-        :return: the first color
-        :rtype: int
-        """
-        return self._color1
-
-    @property
-    def color2(self) -> int:
-        """
-        Return the second color
-
-        :return: the second color
-        :rtype: int
-        """
-        return self._color2
-
-    @property
-    def color3(self) -> int:
-        """
-        Return the third color
-
-        :return: the third color
-        :rtype: int
-        """
-        return self._color3
+    color1: int
+    color2: int
+    color3: int
 
     def colors(self) -> tuple[int, int, int]:
         """
@@ -68,12 +40,6 @@ class Color:
         :rtype: str
         """
         return separator.join(self.hex_colors())
-
-    def __eq__(self, other) -> bool:
-        if self.__class__ != other.__class__:
-            return False
-
-        return self.color1 == other.color1 and self.color2 == other.color2 and self.color3 == other.color3
 
     @classmethod
     def default(cls) -> Color:

@@ -13,7 +13,7 @@ class TestDimension(TestCase):
     def test_equals(self):
         dim: Dimension = Dimension(15, 17)
 
-        self.assertEqual(dim, dim)
+        self.assertEqual(dim, Dimension(15, 17))
 
         self.assertNotEqual(dim, Dimension(13, 20))
         self.assertNotEqual(dim, Dimension(15, 20))
